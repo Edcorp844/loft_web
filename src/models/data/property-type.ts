@@ -1,0 +1,1 @@
+export type PropertyType = "all" | "house" | "apartment" | "condo";

@@ -1,4 +1,5 @@
-export type PropertyType = "all" | "house" | "apartment" | "condo";
+import { PropertyType } from "../data/property-type";
+
 export type SortOption = "relevance" | "priceAsc" | "priceDesc" | "newest";
 
 export interface Property {

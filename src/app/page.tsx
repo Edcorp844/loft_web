@@ -1,6 +1,7 @@
 'use client'
 
 import FilterBar from "@/components/filter-bar";
+import MapView from "@/components/mapview";
 import MoreFilterOptions from "@/components/more-filter-options";
 import NavBar from "@/components/navbar";
 import PropertyGrid from "@/components/property-grid";
@@ -12,13 +13,15 @@ export default function Home() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const[mapView, setMapView] = useState<Boolean>(false);
 
   useEffect(() => {
     const fetchProperties = async () => {
       try {
         const response = await fetch(
-          "https://5001-firebase-realtor-data-base-1756891891424.cluster-fbfjltn375c6wqxlhoehbz44sk.cloudworkstations.dev/properties/price"
+          "https://5001-firebase-realtor-web-1755159713482.cluster-lu4mup47g5gm4rtyvhzpwbfadi.cloudworkstations.dev/properties/price?max=1000000&min=0"
         );
+        
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -26,6 +29,7 @@ export default function Home() {
 
         const data: Property[] = await response.json();
         setProperties(data);
+        console.log(data)
       } catch (err: any) {
         setError(err.message || "Failed to fetch properties");
       } finally {
@@ -46,8 +50,8 @@ export default function Home() {
       {/* Content area */}
       <div className="p-4 flex flex-col flex-1">
         {/* Title & Filters */}
-        <div>
-          <span className="text-label text-2xl font-bold">178 Results</span>{" "}
+        <div className="gap-1">
+          <span className="text-label text-xl font-bold">{properties.length} Results</span>{" "}
           <span className="text-labelSecondary">in New York, US</span>
         </div>
 
@@ -60,9 +64,10 @@ export default function Home() {
 
 
         {/* Scrollable property grid */}
-        {loading && <div>Loading...</div>}
-        {error && <div className="text-red-500">Error: {error}</div>}
-        {!loading && !error && (
+        {mapView && <MapView properties={properties}/> }
+        {loading && !mapView && <div>Loading...</div>}
+        {error && !mapView && <div className="text-red-500">Error: {error}</div>}
+        {!loading && !error && !mapView && (
           <div className="flex-1 overflow-y-auto mt-4">
             <PropertyGrid properties={properties} />
           </div>

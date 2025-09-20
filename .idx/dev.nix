@@ -9,9 +9,22 @@
     pkgs.yarn
     pkgs.nodePackages.pnpm
     pkgs.bun
+    pkgs.docker
+    pkgs.docker-compose
+    pkgs.python3
+    pkgs.curl
+    pkgs.rclone
   ];
   # Sets environment variables in the workspace
-  env = {};
+
+  # Enable Dockers
+  services.docker = {
+    enable = true;
+  };
+
+  env = {
+    
+  };
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
@@ -22,6 +35,7 @@
       onCreate = {
         npm-install = "npm ci --no-audit --prefer-offline --no-progress --timing";
         # Open editors for the following files by default, if they exist:
+
         default.openFiles = [
           # Cover all the variations of language, src-dir, router (app/pages)
           "pages/index.tsx" "pages/index.js"
