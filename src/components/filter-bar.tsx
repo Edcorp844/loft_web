@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Search, Settings2 } from "lucide-react";
+import {Search, Settings2 } from "lucide-react";
 import FilterButton from "./filter-button";
 import { useState, useRef, useEffect } from "react";
 import { BiSearchAlt2 } from 'react-icons/bi';

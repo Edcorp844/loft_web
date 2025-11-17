@@ -13,7 +13,7 @@ export default function Home() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const[mapView, setMapView] = useState<Boolean>(false);
+  const [mapView, setMapView] = useState<boolean>(false);
 
   useEffect(() => {
     const fetchProperties = async () => {
@@ -21,7 +21,7 @@ export default function Home() {
         const response = await fetch(
           "https://5001-firebase-realtor-web-1755159713482.cluster-lu4mup47g5gm4rtyvhzpwbfadi.cloudworkstations.dev/properties/price?max=1000000&min=0"
         );
-        
+
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -30,12 +30,19 @@ export default function Home() {
         const data: Property[] = await response.json();
         setProperties(data);
         console.log(data)
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch properties");
+      } catch (err: unknown) {
+        let message = "Failed to fetch properties";
+      
+        if (err instanceof Error) {
+          message = err.message;
+        }
+      
+        setError(message);
       } finally {
         setLoading(false);
       }
     };
+
 
     fetchProperties();
   }, []);
@@ -61,10 +68,14 @@ export default function Home() {
             <MoreFilterOptions />
           </div>
         </div>
-
+        <div>
+          <button onClick={() => setMapView(!mapView)}>
+            Toggle Map View
+          </button>
+        </div>
 
         {/* Scrollable property grid */}
-        {mapView && <MapView properties={properties}/> }
+        {mapView && <MapView properties={properties} />}
         {loading && !mapView && <div>Loading...</div>}
         {error && !mapView && <div className="text-red-500">Error: {error}</div>}
         {!loading && !error && !mapView && (
